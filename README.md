@@ -1,22 +1,17 @@
-# GitHub Actions — lekcja 1 (repo startowe)
+# GitHub Actions — lekcja 1
 
-Repozytorium przygotowane do pierwszej lekcji o GitHub Actions.
+Repozytorium z lekcji o GitHub Actions: aplikacja Flask z testami w pytest, Dockerem i gotowym pipeline CI.
 
-## Co już działa
-- prosta aplikacja Flask,
+## Co zawiera
+- prosta aplikacja Flask (`add()` i endpoint `/health`),
 - 2 testy w `pytest`,
-- `Dockerfile`,
-- `docker-compose.yml`.
+- `Dockerfile` i `docker-compose.yml`,
+- dwa workflow GitHub Actions:
+  - `ci.yml` — instaluje zależności i uruchamia `pytest` na `push` i `pull_request`,
+  - `compose-pr-check.yml` — podnosi `docker compose` i sprawdza `/health` przy pull requestach.
 
-## Czego jeszcze nie ma
-- brak katalogu `.github/workflows/`,
-- brak pipeline'u CI.
-
-## Cel na lekcji
-Dodać pierwszy workflow GitHub Actions, który:
-1. uruchamia się na `push` i `pull_request`,
-2. instaluje zależności,
-3. uruchamia testy `pytest`.
+## Co było celem lekcji
+Dodać pierwszy pipeline CI, który uruchamia się na `push` i `pull_request`, instaluje zależności i uruchamia testy `pytest`. Ten etap jest już gotowy — oba workflow znajdziesz w zakładce **Actions**.
 
 ## Uruchomienie lokalne
 ```bash
@@ -46,3 +41,7 @@ docker compose up -d
 4. Otwórz Pull Request.
 5. Sprawdź wynik pipeline'u w zakładce **Checks** i **Actions**.
 6. Celowo zepsuj test, zobacz czerwony pipeline, napraw i ponów.
+
+## Status
+
+[![Run Pytests](https://github.com/TechniKsawery/flask-github-actions-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/TechniKsawery/flask-github-actions-starter/actions/workflows/ci.yml)
