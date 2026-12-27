@@ -16,7 +16,13 @@ jobs:
         run: sleep 5
 
       - name: Health check
-        run: curl --fail http://127.0.0.1:8000/health
+        run: |
+          for i in $(seq 1 10); do
+            curl --fail --silent http://127.0.0.1:8000/health && exit 0
+            sleep 2
+          done
+          echo "Aplikacja nie odpowiedziała na /health" >&2
+          exit 1
 
       - name: Collect logs
         if: always()
@@ -35,7 +41,11 @@ jobs:
           echo "## Compose Smoke Test" >> $GITHUB_STEP_SUMMARY
           echo "**Event:** ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
           echo "**Ref:** ${{ github.ref }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Status:** ✅ Passed" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "**Status:** ✅ Passed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "**Status:** ❌ Failed" >> $GITHUB_STEP_SUMMARY
+          fi
 
       - name: Stop Docker Compose
         if: always()
