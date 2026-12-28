@@ -1,47 +1,34 @@
-# GitHub Actions — lekcja 1
-
-Repozytorium z lekcji o GitHub Actions: aplikacja Flask z testami w pytest, Dockerem i gotowym pipeline CI.
-
-## Co zawiera
-- prosta aplikacja Flask (`add()` i endpoint `/health`),
-- 2 testy w `pytest`,
-- `Dockerfile` i `docker-compose.yml`,
-- dwa workflow GitHub Actions:
-  - `ci.yml` — instaluje zależności i uruchamia `pytest` na `push` i `pull_request`,
-  - `compose-pr-check.yml` — podnosi `docker compose` i sprawdza `/health` przy pull requestach.
-
-## Co było celem lekcji
-Dodać pierwszy pipeline CI, który uruchamia się na `push` i `pull_request`, instaluje zależności i uruchamia testy `pytest`. Ten etap jest już gotowy — oba workflow znajdziesz w zakładce **Actions**.
-
-## Uruchomienie lokalne
-```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
-pytest -q
-python app.py
-```
-
-## Uruchomienie w Dockerze
-```bash
-docker build -t gha-lesson-1 .
-docker run -p 8000:8000 gha-lesson-1
-```
-
-## Uruchomienie w Docker Compose
-
-```bash
-docker compose up -d
-```
-
-## Przykładowy przebieg pracy na lekcji
-1. Utwórz branch `feature/first-ci`.
-2. Dodaj plik `.github/workflows/ci.yml`.
-3. Wypchnij branch do GitHuba.
-4. Otwórz Pull Request.
-5. Sprawdź wynik pipeline'u w zakładce **Checks** i **Actions**.
-6. Celowo zepsuj test, zobacz czerwony pipeline, napraw i ponów.
-
-## Status
+# Flask + pytest + GitHub Actions
 
 [![Run Pytests](https://github.com/TechniKsawery/flask-github-actions-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/TechniKsawery/flask-github-actions-starter/actions/workflows/ci.yml)
+
+Moja pierwsza lekcja GitHub Actions: mała aplikacja Flask z testami, Dockerem i działającym pipeline CI.
+
+## Co zawiera
+
+- [`app.py`](app.py): funkcja `add()` i adres `/health`
+- [`tests/`](tests/): dwa testy w pytest
+- [`ci.yml`](.github/workflows/ci.yml): przy każdym pushu i pull requeście instaluje zależności i uruchamia testy
+- [`compose-pr-check.yml`](.github/workflows/compose-pr-check.yml): przy pull requestach podnosi Docker Compose, sprawdza `/health` i zapisuje logi kontenera
+
+## Uruchomienie
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pytest -q
+python app.py                    # http://localhost:8000/health
+```
+
+W kontenerze:
+
+```bash
+docker compose up -d --build
+```
+
+## Co ćwiczyłem
+
+1. Utworzenie brancha i dodanie pierwszego workflow.
+2. Otwarcie pull requesta i odczytanie wyników w zakładkach **Checks** i **Actions**.
+3. Celowe zepsucie testu, obejrzenie czerwonego pipeline'u i naprawę.
