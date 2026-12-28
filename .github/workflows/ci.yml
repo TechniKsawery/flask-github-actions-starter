@@ -1,7 +1,6 @@
 name: Run Pytests
 
 on:
-  push:
   pull_request:
 
 jobs:
